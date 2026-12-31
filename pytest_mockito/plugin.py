@@ -3,7 +3,7 @@ import pytest
 from _pytest.outcomes import Failed
 
 
-_PLUGIN_FIXTURES = {"unstub", "when", "when2", "expect", "patch", "spy2"}
+_PLUGIN_FIXTURES = {"unstub", "when", "when2", "expect", "patch", "patch_attr", "spy2"}
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -67,6 +67,12 @@ def expect(unstub):
 def patch(unstub):
     from mockito import patch
     return patch
+
+
+@pytest.fixture
+def patch_attr(unstub):
+    from mockito import patch_attr
+    return patch_attr
 
 
 @pytest.fixture
