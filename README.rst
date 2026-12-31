@@ -43,6 +43,7 @@ All of the following fixtures just export the equivalent mockito function but `u
     when2
     expect
     patch
+    patch_attr
     unstub
     spy2
 

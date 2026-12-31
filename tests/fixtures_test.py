@@ -28,3 +28,12 @@ class TestEnsureUnstubWhenStubsAreUnused:
         when(os.path).exists('/Bar').thenReturn(True)
         assert os.path.exists('/Bar')
 
+
+class TestEnsurePatchAttrIsRestored:
+
+    def testPatch(self, patch_attr):
+        patch_attr(os, 'sep', 'X')
+        assert os.sep == 'X'
+
+    def testCheckIfRestored(self):
+        assert os.sep != 'X'
